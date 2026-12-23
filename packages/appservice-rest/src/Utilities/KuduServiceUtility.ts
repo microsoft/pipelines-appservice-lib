@@ -125,7 +125,7 @@ export class KuduServiceUtility {
                 queryParameters.push('clean=' + encodeURIComponent(clean));
             }
 
-            if (restart) {
+            if (restart || restart === false) {
                 queryParameters.push('restart=' + encodeURIComponent(restart));
             }
 
