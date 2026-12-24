@@ -1,7 +1,7 @@
 import Q = require('q');
 import fs = require('fs');
 import { WebClient, WebResponse, WebRequest, WebRequestOptions } from "../WebClient";
-import querystring = require('querystring');
+import { URLSearchParams } from "url";
 
 import { IAuthorizer } from "./IAuthorizer";
 
@@ -89,12 +89,12 @@ export class AzureEndpoint implements IAuthorizer {
         let webRequest: WebRequest = {
             method: "POST",
             uri: this.environmentAuthorityUrl + this.tenantID + "/oauth2/token/",
-            body: querystring.stringify({
+            body: new URLSearchParams({
                 resource: this.activeDirectoryResourceId,
                 client_id: this.servicePrincipalClientID,
                 grant_type: "client_credentials",
                 client_secret: this.servicePrincipalKey
-            }),
+            }).toString(),
             headers: {
                 "Content-Type": "application/x-www-form-urlencoded; charset=utf-8"
             }
