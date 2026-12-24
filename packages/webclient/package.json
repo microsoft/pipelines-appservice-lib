@@ -30,7 +30,6 @@
     "@actions/io": "^1.0.1",
     "fs": "0.0.1-security",
     "q": "^1.5.1",
-    "querystring": "^0.2.0",
     "typed-rest-client": "^1.5.0",
     "util": "^0.12.1"
   }
